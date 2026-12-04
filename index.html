@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Games Hub (PC)</title>
+<style>
+html,body{margin:0;padding:0;background:#07090f;color:#eef1f8;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+</style>
+<link rel="stylesheet" href="style.css">
+<style>html,body{background:#070a14;min-height:100%}#mount{margin:0}</style>
+</head>
+<body>
+<div id="mount" class="mg-mount"></div>
+<script src="game.js"></script>
+<script>
+(function () {
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem('gameshub.' + k) || 'null'); } catch (e) { return null; } },
+    set: function (k, v) {
+      try { var s = JSON.stringify(v); if (s.length > 15000) return false; localStorage.setItem('gameshub.' + k, s); return true; } catch (e) { return false; }
+    }
+  };
+  window.MiniHubApp.init(document.getElementById('mount'), { pc: true, storage: store });
+})();
+</script>
+</body>
+</html>
